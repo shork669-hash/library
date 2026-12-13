@@ -29,7 +29,8 @@
   const soundBtn = document.getElementById("soundBtn");
   const fastBtn = document.getElementById("fastBtn");
   const sortBtn = document.getElementById("sortBtn");
-  const themeBtn = document.getElementById("themeBtn");
+  const lightModeBtn = document.getElementById("lightModeBtn");
+  const darkModeBtn = document.getElementById("darkModeBtn");
 
   const statusPill = document.getElementById("statusPill");
   const poolInfo = document.getElementById("poolInfo");
@@ -48,22 +49,33 @@
   const clearHistoryBtn = document.getElementById("clearHistoryBtn");
   const toastEl = document.getElementById("toast");
 
-  // --- Theme ---
-  function applyTheme(dark) {
-    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-    themeBtn.setAttribute("aria-pressed", String(dark));
-    themeBtn.textContent = dark ? "☀️ 라이트 모드" : "🌙 다크 모드";
-    try {
-      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
-    } catch {
-      // ignore storage errors
+  // --- Theme (White / Dark Mode) ---
+  function applyTheme(theme, persist = true) {
+    const isDark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    lightModeBtn.classList.toggle("active", !isDark);
+    lightModeBtn.setAttribute("aria-pressed", String(!isDark));
+    darkModeBtn.classList.toggle("active", isDark);
+    darkModeBtn.setAttribute("aria-pressed", String(isDark));
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+      } catch {
+        // ignore storage errors
+      }
     }
   }
 
   try {
-    applyTheme(localStorage.getItem(THEME_KEY) === "dark");
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === "dark" || savedTheme === "light") {
+      applyTheme(savedTheme, false);
+    } else {
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(prefersDark ? "dark" : "light", false);
+    }
   } catch {
-    applyTheme(false);
+    applyTheme("light", false);
   }
 
   // --- Unbiased Crypto Random ---
@@ -670,9 +682,14 @@
     }
   });
 
-  themeBtn.addEventListener("click", () => {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    applyTheme(!isDark);
+  lightModeBtn.addEventListener("click", () => {
+    applyTheme("light");
+    showToast("화이트 모드로 전환했습니다.");
+  });
+
+  darkModeBtn.addEventListener("click", () => {
+    applyTheme("dark");
+    showToast("다크 모드로 전환했습니다.");
   });
 
   drawBtn.addEventListener("click", startDraw);

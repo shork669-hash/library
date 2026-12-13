@@ -1,5 +1,6 @@
 :root {
-  --bg: #f3f6fc;
+  color-scheme: light;
+  --bg: #f5f7fc;
   --surface: #ffffff;
   --surface-soft: #f8faff;
   --border: #e2e8f4;
@@ -16,6 +17,7 @@
 }
 
 html[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0b1120;
   --surface: #131c31;
   --surface-soft: #0f172a;
@@ -145,6 +147,38 @@ h1 {
   color: var(--primary);
 }
 
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  gap: 2px;
+}
+
+.theme-opt {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.theme-opt:hover {
+  color: var(--text);
+}
+
+.theme-opt.active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
 .layout {
   display: grid;
   grid-template-columns: 360px 1fr;
@@ -164,6 +198,7 @@ h1 {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 22px;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card-header {
@@ -712,15 +747,21 @@ kbd {
   transform: translateX(-50%) translateY(16px);
   background: #0f172a;
   color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   padding: 10px 18px;
   border-radius: 999px;
   font-size: 0.86rem;
   font-weight: 700;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
   z-index: 100;
+}
+
+html[data-theme="dark"] .toast {
+  background: #1e293b;
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .toast.show {

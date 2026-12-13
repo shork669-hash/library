@@ -24,7 +24,10 @@
         <button id="soundBtn" class="chip-btn" type="button" aria-pressed="true">🔊 효과음</button>
         <button id="fastBtn" class="chip-btn" type="button" aria-pressed="false">⚡ 즉시 추첨</button>
         <button id="sortBtn" class="chip-btn" type="button" aria-pressed="false">🔢 오름차순 정렬</button>
-        <button id="themeBtn" class="chip-btn" type="button" aria-pressed="false">🌙 다크 모드</button>
+        <div class="theme-switch" role="group" aria-label="화면 테마 선택">
+          <button id="lightModeBtn" class="theme-opt active" type="button" data-theme-choice="light" aria-pressed="true">☀️ 화이트</button>
+          <button id="darkModeBtn" class="theme-opt" type="button" data-theme-choice="dark" aria-pressed="false">🌙 다크</button>
+        </div>
       </div>
     </header>
 
