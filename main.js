@@ -47,6 +47,9 @@
   const copyHistoryBtn = document.getElementById("copyHistoryBtn");
   const resetUsedBtn = document.getElementById("resetUsedBtn");
   const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+  const contactForm = document.getElementById("contactForm");
+  const contactSubmitBtn = document.getElementById("contactSubmitBtn");
+  const contactStatus = document.getElementById("contactStatus");
   const toastEl = document.getElementById("toast");
 
   // --- Theme (White / Dark Mode) ---
@@ -752,6 +755,47 @@
     e.preventDefault();
     startDraw();
   });
+
+  // --- Formspree Partnership Inquiry ---
+  if (contactForm) {
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      contactStatus.className = "contact-status";
+      contactStatus.textContent = "";
+      contactSubmitBtn.disabled = true;
+      const originalLabel = contactSubmitBtn.textContent;
+      contactSubmitBtn.textContent = "전송 중...";
+
+      try {
+        const res = await fetch(contactForm.action, {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" },
+        });
+        if (res.ok) {
+          contactForm.reset();
+          contactStatus.className = "contact-status success";
+          contactStatus.textContent = "✅ 제휴 문의가 정상적으로 접수되었습니다. 확인 후 회신드리겠습니다.";
+          showToast("제휴 문의가 전송되었습니다!");
+        } else {
+          const data = await res.json().catch(() => null);
+          const detail = data && Array.isArray(data.errors)
+            ? data.errors.map((err) => err.message).join(", ")
+            : "";
+          contactStatus.className = "contact-status error";
+          contactStatus.textContent = detail
+            ? `⚠️ 전송 실패: ${detail}`
+            : "⚠️ 전송에 실패했습니다. 입력 내용을 확인해 주세요.";
+        }
+      } catch {
+        contactStatus.className = "contact-status error";
+        contactStatus.textContent = "⚠️ 네트워크 오류로 전송하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+      } finally {
+        contactSubmitBtn.disabled = false;
+        contactSubmitBtn.textContent = originalLabel;
+      }
+    });
+  }
 
   // Init
   refreshPoolPreview();

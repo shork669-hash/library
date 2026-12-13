@@ -125,6 +125,47 @@
       <div id="statsBar" class="stats-bar"></div>
       <div id="historyList" class="history-list"></div>
     </section>
+
+    <!-- Contact / Partnership Inquiry -->
+    <section class="card contact-card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">제휴 문의</h2>
+          <p class="contact-sub">협업, 광고 또는 서비스 제휴 관련 문의를 남겨주세요.</p>
+        </div>
+      </div>
+
+      <form id="contactForm" class="contact-form" action="https://formspree.io/f/xkjbrrno" method="POST">
+        <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="contact-grid">
+          <div class="form-group">
+            <label for="contactName">이름 / 담당자명 *</label>
+            <input id="contactName" name="name" type="text" placeholder="홍길동" required />
+          </div>
+
+          <div class="form-group">
+            <label for="contactCompany">회사 / 소속 (선택)</label>
+            <input id="contactCompany" name="company" type="text" placeholder="회사 또는 단체명" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contactEmail">회신받을 이메일 *</label>
+          <input id="contactEmail" name="email" type="email" placeholder="name@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="contactMessage">문의 내용 *</label>
+          <textarea id="contactMessage" name="message" rows="4" placeholder="제휴 제안 또는 문의하실 내용을 간단히 작성해 주세요." required></textarea>
+        </div>
+
+        <div class="contact-footer">
+          <button id="contactSubmitBtn" class="btn btn-primary contact-submit" type="submit">📩 제휴 문의 보내기</button>
+          <div id="contactStatus" class="contact-status" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+    </section>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
