@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>랜덤 번호 추첨기 | 스마트 번호 추첨 사이트</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">🎲</div>
+        <div>
+          <h1>랜덤 번호 추첨기</h1>
+          <p class="subtitle">경품 추첨 · 순서 정하기 · 로또 6/45까지 한 번에</p>
+        </div>
+      </div>
+
+      <div class="header-tools">
+        <button id="soundBtn" class="chip-btn" type="button" aria-pressed="true">🔊 효과음</button>
+        <button id="fastBtn" class="chip-btn" type="button" aria-pressed="false">⚡ 즉시 추첨</button>
+        <button id="sortBtn" class="chip-btn" type="button" aria-pressed="false">🔢 오름차순 정렬</button>
+        <button id="themeBtn" class="chip-btn" type="button" aria-pressed="false">🌙 다크 모드</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Left: Settings -->
+      <aside class="card">
+        <div class="card-header">
+          <h2 class="card-title">추첨 설정</h2>
+        </div>
+
+        <div class="preset-grid" id="presetGrid">
+          <button type="button" class="preset-btn active" data-preset="custom">🎯 1 ~ 100 (1개)</button>
+          <button type="button" class="preset-btn" data-preset="class">🏫 1 ~ 30 (5개)</button>
+          <button type="button" class="preset-btn" data-preset="lotto">🎱 로또 6/45</button>
+          <button type="button" class="preset-btn" data-preset="shuffle">🔀 1 ~ 10 순서섞기</button>
+        </div>
+
+        <div class="form-group">
+          <label for="minInput">번호 범위 (시작 ~ 끝)</label>
+          <div class="range-row">
+            <input id="minInput" type="number" value="1" />
+            <span class="range-tilde">~</span>
+            <input id="maxInput" type="number" value="100" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="countInput">추첨 개수</label>
+          <input id="countInput" type="number" min="1" max="500" value="1" />
+        </div>
+
+        <div class="form-group">
+          <label for="excludeInput">제외할 번호 (선택)</label>
+          <input id="excludeInput" type="text" placeholder="예: 4, 13, 27" />
+          <div class="hint">쉼표(,) 또는 띄어쓰기로 구분해 입력하세요.</div>
+        </div>
+
+        <div class="toggles">
+          <label class="switch-row">
+            <span>중복 번호 허용</span>
+            <input id="allowDupChk" type="checkbox" />
+          </label>
+          <label class="switch-row">
+            <span>이미 뽑힌 번호 자동 제외</span>
+            <input id="excludeHistoryChk" type="checkbox" />
+          </label>
+          <label class="switch-row">
+            <span>보너스 번호 1개 추가</span>
+            <input id="bonusChk" type="checkbox" />
+          </label>
+        </div>
+
+        <div id="errorBox" class="error-box" role="alert"></div>
+      </aside>
+
+      <!-- Right: Stage -->
+      <main class="card stage-card">
+        <div class="status-bar">
+          <span id="statusPill" class="status-pill">✨ 추첨 준비 완료</span>
+          <span id="poolInfo" class="pool-info">추첨 가능 번호: 100개</span>
+        </div>
+
+        <div class="stage-area" aria-live="polite">
+          <div id="rollingBox" class="rolling-box">
+            <div id="rollingNumber" class="rolling-number c-blue">?</div>
+            <span class="rolling-label">번호를 고르는 중...</span>
+          </div>
+
+          <div id="placeholderMsg" class="placeholder-msg">
+            왼쪽에서 범위를 정하고 <strong>번호 추첨하기</strong> 버튼을 눌러보세요!
+            <span class="shortcut-hint">팁: <kbd>Space</kbd> 키를 눌러도 바로 추첨됩니다.</span>
+          </div>
+
+          <div id="ballsWrap" class="balls-wrap" hidden></div>
+        </div>
+
+        <div class="action-row">
+          <button id="drawBtn" class="btn btn-primary" type="button">🎲 번호 추첨하기</button>
+          <button id="copyBtn" class="btn btn-secondary" type="button" disabled>📋 결과 복사</button>
+          <button id="resetStageBtn" class="btn btn-secondary" type="button">↺ 화면 비우기</button>
+        </div>
+      </main>
+    </div>
+
+    <!-- Bottom: History -->
+    <section class="card history-card">
+      <div class="card-header">
+        <h2 class="card-title">추첨 기록</h2>
+        <div class="history-actions">
+          <button id="copyHistoryBtn" class="text-btn" type="button">전체 복사</button>
+          <button id="resetUsedBtn" class="text-btn" type="button">자동 제외 목록 비우기</button>
+          <button id="clearHistoryBtn" class="text-btn danger" type="button">전체 삭제</button>
+        </div>
+      </div>
+      <div id="statsBar" class="stats-bar"></div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
